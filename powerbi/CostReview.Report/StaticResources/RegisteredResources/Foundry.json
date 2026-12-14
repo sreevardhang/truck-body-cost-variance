@@ -1,0 +1,18 @@
+{
+  "name": "Foundry",
+  "dataColors": [
+    "#007C78",
+    "#C55732",
+    "#456690",
+    "#CCA13F",
+    "#79B9AE",
+    "#77476D",
+    "#112D3A"
+  ],
+  "good": "#007C78",
+  "bad": "#C55732",
+  "neutral": "#CCA13F",
+  "foreground": "#112D3A",
+  "background": "#FFFFFF",
+  "tableAccent": "#007C78"
+}
