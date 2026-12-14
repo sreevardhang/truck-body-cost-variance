@@ -1,0 +1,21 @@
+name: Verify portfolio
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile all published data with a fresh SQL build
+        run: python -m unittest discover -s tests -v
+      - name: Verify the embedded Power BI rows, relationships and visuals
+        run: python powerbi/check_model.py
+      - name: Check the offline report for stale data
+        run: |
+          python preview/build.py
+          git diff --exit-code -- preview/index.html
+
