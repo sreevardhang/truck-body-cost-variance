@@ -1,0 +1,18 @@
+# Local SQL build, test caches and editor state
+/build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Power BI Desktop local cache and per-user configuration
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/unappliedChanges.json
+**/.pbi/editorSettings.json
+~$*
+
