@@ -6,7 +6,7 @@ Start with the paint line at Riverside. In the third quarter, this one operation
 
 This is a portfolio case study using **entirely synthetic data** for 2025. Both plants, all work orders and all amounts are fictional. The model covers direct material and direct labor in USD.
 
-[Power BI report](powerbi/CostReview.pbix) · [Offline browser report](preview/index.html) · [SQL analysis](sql/03_analysis.sql) · [Findings](analysis/README.md) · [Data dictionary](data/README.md)
+[Power BI report](powerbi/CostReview.pbix) · [Offline browser report](preview/index.html) · [SQL analysis](sql/03_analysis.sql) · [Findings](analysis/README.md) · [Data dictionary](data/README.md) · [Microsoft Fabric notebook](fabric/)
 
 ![Power BI cost overview with the monthly variance spike, cost by stage and a product comparison](docs/overview.png)
 
@@ -31,6 +31,10 @@ Download and extract the repository. Open **`powerbi/CostReview.pbix`** in Power
 
 **Data flow**  
 [Python simulation](pipeline/generate.py) → [four raw CSVs](data/raw) → [SQLite cost model](sql/02_cost_model.sql) → [7,200 order-stage records](data/mart.csv) → [Power BI model and measures](powerbi/README.md) and [browser preview](preview/index.html).
+
+### Microsoft Fabric lakehouse
+
+The [Python notebook](fabric/truck_costs.ipynb) rebuilds the cost table from the four raw CSVs. In a local Delta Lake test, every value in all 7,200 rows matched the SQL export. The [Fabric guide](fabric/README.md) explains how to save the table in a lakehouse and verify the 38.2% finding through the SQL analytics endpoint.
 
 ### Reproduce the results
 
@@ -63,4 +67,3 @@ To regenerate the editable Power BI model and the browser preview from the mart,
 The generator introduces a temporary increase in paint rework and additional material issues. The SQL finds the affected segment by ranking costs without using a flag for the simulated disruption. There are no inspection codes, shift records or intervention results. A manager would need those records to establish the cause and measure any improvement.
 
 All costs are rounded to whole dollars in the Power BI visuals. The [CSV outputs](analysis) retain cents. Positive variance means **over budget**. A percentage always uses the total quote in the selected scope as its denominator.
-
